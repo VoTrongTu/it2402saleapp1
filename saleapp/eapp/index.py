@@ -1,7 +1,7 @@
 import math
 from flask import render_template, request, redirect
 from flask_login import login_user
-from saleapp.eapp import app, dao,login
+from eapp import app, dao,login
 
 
 @app.route('/')

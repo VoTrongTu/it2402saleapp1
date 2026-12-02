@@ -1,7 +1,7 @@
 
 from sqlalchemy import Column, Integer, String, Boolean, Float, ForeignKey, Text, Enum
 from sqlalchemy.orm import relationship
-from saleapp.eapp import db, app
+from eapp import db, app
 from enum import Enum as RoleEnum
 from flask_login import UserMixin
 

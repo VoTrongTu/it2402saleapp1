@@ -1,9 +1,9 @@
 from idlelib import query
 
 from eapp.models import Category, Product, User
-from eapp import app
+from eapp import app, db
 import hashlib
-
+from sqlalchemy import func
 
 def load_categories():
     return Category.query.order_by('id').all()
@@ -32,3 +32,12 @@ def authenticate(username, password):
 
 def get_by_user_id(user_id):
     return User.query.get(user_id)
+
+def count_product_by_cate():
+    return (db.session.query(Category.id, Category.name,func.count(Product.id)).
+            join(Product, Product.category_id == Category.id, isouter=True).group_by(Category.id).all())
+
+# dùng để kiểm tra thôi nha
+if __name__ == '__main__':
+    with app.app_context():
+        print(count_product_by_cate())
