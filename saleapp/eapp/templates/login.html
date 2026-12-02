@@ -1,0 +1,18 @@
+{% extends 'layout/base.html' %}
+
+{% block title %}Trang chủ{% endblock %}
+
+{% block content %}
+<h1 class = 'text text-center text-info mt-2'>Đăng nhập người dùng</h1>
+        <div class="form-floating mb-3 mt-3">
+            <input type="text" class="form-control" id="username" placeholder="Tên đăng nhập" name="username">
+            <label for="username">Tên đăng nhập</label>
+        </div>
+        <div class="form-floating mb-3 mt-3">
+            <input type="text" class="form-control" id="password" placeholder="Mật khẩu" name="password">
+            <label for="password">Mật khẩu</label>
+        </div>
+        <div class="form-floating mb-3 mt-3">
+            <button class ='btn btn-success'>Đăng nhập</button>
+        </div>
+{% endblock %}
